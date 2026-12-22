@@ -1,6 +1,6 @@
 {
   "name": "ontology-model-jsstruggler",
-  "version": "1.1.6",
+  "version": "1.1.7",
   "repository": {
     "type": "git",
     "url": "https://github.com/jsstruggler/ontology-model.git"
@@ -24,12 +24,10 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
-    "gen:schema": "ts-json-schema-generator --path 'src/index.ts' --type 'OntologyModelData' --out 'schema.json'"
+    "build": "tsc && vite build"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
-    "ts-json-schema-generator": "^2.1.1",
     "typescript": "^5.2.2",
     "vite": "^5.0.0",
     "vite-plugin-dts": "^5.1.2"

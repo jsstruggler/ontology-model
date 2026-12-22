@@ -1,6 +1,11 @@
 import { well } from "./entities";
 import type { EntityData, Prettify } from "./types";
-import type { GetFullKeypath } from "./types/keypaths";
+import type {
+  GetDirectFieldsForEntity,
+  GetEntityKeypaths,
+  GetFieldKeypaths,
+  GetFullKeypath,
+} from "./types/keypaths";
 
 export const ontologyModel = {
   well,
@@ -15,4 +20,9 @@ export type OntologyModelData = Prettify<{
 }>;
 
 export type Keypath = Prettify<GetFullKeypath<OntologyModel>>;
+export type EntityKeypath = Prettify<GetEntityKeypaths<OntologyModel>>;
+export type FieldKeypath = Prettify<GetFieldKeypaths<OntologyModel>>;
 export type RootKeypath = keyof OntologyModel;
+
+export type DirectEntityFields<TEntity extends EntityKeypath> =
+  GetDirectFieldsForEntity<FieldKeypath, TEntity>;
