@@ -1,4 +1,5 @@
 import type { OntologyEntity } from "./entities";
+import { Subpath } from "./utils";
 
 type GetChildren<T extends OntologyEntity> =
   T["children"] extends readonly any[] ? T["children"][number] : never;
@@ -52,3 +53,40 @@ export type GetDirectFieldsForEntity<
     ? never
     : `${TEntityPath}.${FieldName}`
   : never;
+
+export type GetDirectChildPathsForEntity<
+  TAllEntityPaths extends string,
+  TEntityPath extends string,
+> = TAllEntityPaths extends `${TEntityPath}.${infer ChildName}`
+  ? ChildName extends `${string}.${string}`
+    ? never
+    : `${TEntityPath}.${ChildName}`
+  : never;
+
+export type BuildExistingKeypath<
+  TModel extends Record<string, OntologyEntity>,
+  TEntityPath extends GetEntityKeypaths<TModel> = GetEntityKeypaths<TModel>,
+> = TEntityPath extends any
+  ? {
+      entity: Subpath<TEntityPath>;
+      paths: Subpath<
+        GetDirectFieldsForEntity<GetFieldKeypaths<TModel>, TEntityPath>
+      >[];
+      children?: [
+        GetDirectChildPathsForEntity<GetEntityKeypaths<TModel>, TEntityPath>,
+      ] extends [never]
+        ? never
+        : GetDirectChildPathsForEntity<
+              GetEntityKeypaths<TModel>,
+              TEntityPath
+            > extends infer TChild extends GetEntityKeypaths<TModel>
+          ? BuildExistingKeypath<TModel, TChild>[]
+          : never;
+    }
+  : never;
+
+export type GetExistingKeypaths<TModel extends Record<string, OntologyEntity>> =
+  BuildExistingKeypath<
+    TModel,
+    Extract<GetEntityKeypaths<TModel>, keyof TModel & string>
+  >[];

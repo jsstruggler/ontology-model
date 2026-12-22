@@ -1,14 +1,18 @@
-import { well } from "./entities";
+import { formation, well } from "./entities";
 import type { EntityData, Prettify } from "./types";
 import type {
+  BuildExistingKeypath,
+  GetDirectChildPathsForEntity,
   GetDirectFieldsForEntity,
   GetEntityKeypaths,
+  GetExistingKeypaths,
   GetFieldKeypaths,
   GetFullKeypath,
 } from "./types/keypaths";
 
 export const ontologyModel = {
   well,
+  formation,
 } as const;
 
 export type OntologyModel = typeof ontologyModel;
@@ -26,3 +30,11 @@ export type RootKeypath = keyof OntologyModel;
 
 export type DirectEntityFields<TEntity extends EntityKeypath> =
   GetDirectFieldsForEntity<FieldKeypath, TEntity>;
+
+export type DirectEntityChildren<TEntity extends EntityKeypath> =
+  GetDirectChildPathsForEntity<EntityKeypath, TEntity>;
+
+export type ExistingKeypath<TEntityPath extends EntityKeypath = RootKeypath> =
+  BuildExistingKeypath<OntologyModel, TEntityPath>;
+
+export type ExistingKeypaths = GetExistingKeypaths<OntologyModel>;

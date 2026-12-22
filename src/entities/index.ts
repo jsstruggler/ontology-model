@@ -1,1 +1,2 @@
-export * from "./well/well";
+export * from "./well";
+export * from "./formation";
