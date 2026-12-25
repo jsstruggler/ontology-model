@@ -1,6 +1,6 @@
 {
   "name": "ontology-model-jsstruggler",
-  "version": "1.1.10",
+  "version": "1.1.11",
   "repository": {
     "type": "git",
     "url": "https://github.com/jsstruggler/ontology-model.git"
@@ -27,6 +27,7 @@
     "build": "tsc && vite build"
   },
   "devDependencies": {
+    "@microsoft/api-extractor": "^7.61.2",
     "@types/node": "^26.6.6",
     "typescript": "^5.2.2",
     "vite": "^5.0.0",

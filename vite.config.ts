@@ -7,6 +7,8 @@ export default defineConfig({
     dts({
       include: ["src"],
       insertTypesEntry: true,
+      bundleTypes: true,
+      tsconfigPath: "./tsconfig.json",
     }),
   ],
   build: {
