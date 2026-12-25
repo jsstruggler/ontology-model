@@ -38,3 +38,5 @@ export type ExistingKeypath<TEntityPath extends EntityKeypath = RootKeypath> =
   BuildExistingKeypath<OntologyModel, TEntityPath>;
 
 export type ExistingKeypaths = GetExistingKeypaths<OntologyModel>;
+
+export * from "./types";
